@@ -1,0 +1,21 @@
+{
+  "name": "ics",
+  "description": "Revisão de código da Oficina IPD em duas lentes: engenharia (o bug que quebra, cobra errado ou estraga dado) e segurança (a falha que alguém usaria contra o sistema). Prova cada achado sério e entrega relatório em português para o dono.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Oficina IPD",
+    "url": "https://github.com/oficina-ipd"
+  },
+  "homepage": "https://github.com/oficina-ipd/ipd-code-security",
+  "repository": "https://github.com/oficina-ipd/ipd-code-security",
+  "license": "MIT",
+  "keywords": [
+    "code-review",
+    "security",
+    "revisao-de-codigo",
+    "seguranca",
+    "supabase",
+    "nextjs",
+    "pt-br"
+  ]
+}

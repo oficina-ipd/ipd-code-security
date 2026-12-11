@@ -1,0 +1,18 @@
+{
+  "name": "oficina-ipd",
+  "owner": {
+    "name": "Oficina IPD",
+    "url": "https://github.com/oficina-ipd"
+  },
+  "metadata": {
+    "description": "Ferramentas abertas da Oficina IPD, o braço open-source da comunidade IA para Donos."
+  },
+  "plugins": [
+    {
+      "name": "ics",
+      "source": "./",
+      "description": "Revisão de código em duas lentes (engenharia e segurança), com relatório em português para o dono.",
+      "category": "security"
+    }
+  ]
+}

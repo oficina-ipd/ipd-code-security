@@ -1,0 +1,4 @@
+# Fim de linha Unix em tudo, inclusive no Windows: o instalar.sh quebra com CRLF.
+* text=auto eol=lf
+*.png binary
+*.woff2 binary

@@ -1,0 +1,25 @@
+{
+  "name": "loja-do-ze",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@supabase/ssr": "0.5.1",
+    "@supabase/supabase-js": "2.45.4",
+    "next": "14.2.3",
+    "pg": "8.11.5",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "server-only": "0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "20.12.12",
+    "@types/pg": "8.11.6",
+    "@types/react": "18.3.3",
+    "typescript": "5.4.5"
+  }
+}

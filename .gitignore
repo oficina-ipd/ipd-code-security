@@ -1,0 +1,10 @@
+# Resultado das revisões da ICS (relatórios e achados de cada projeto)
+.ics/
+
+# Python
+__pycache__/
+*.pyc
+
+# Sistema
+.DS_Store
+Thumbs.db

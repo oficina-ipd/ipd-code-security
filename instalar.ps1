@@ -78,10 +78,18 @@ function Install-IpdCodeSecurity {
             throw "não consegui baixar $url. Confira a internet e a versão pedida."
         }
         $pacote = Join-Path $estado.Tmp "pacote"
+        # Abre o .zip pelo .NET, que vem no Windows PowerShell 5.1 e no PowerShell 7.
+        # O Expand-Archive fica de reserva: no 5.1 ele pode carregar o módulo errado e falhar.
         try {
-            Expand-Archive -LiteralPath $zip -DestinationPath $pacote -Force
+            Add-Type -AssemblyName System.IO.Compression.FileSystem
+            [IO.Compression.ZipFile]::ExtractToDirectory($zip, $pacote)
         } catch {
-            throw "o pacote baixado veio quebrado. Tente de novo."
+            $motivo = $_.Exception.Message
+            try {
+                Expand-Archive -LiteralPath $zip -DestinationPath $pacote -Force
+            } catch {
+                throw "o pacote baixado veio quebrado ($motivo). Tente de novo."
+            }
         }
         foreach ($pasta in @(Get-ChildItem -LiteralPath $pacote -Directory)) {
             $candidata = [IO.Path]::Combine($pasta.FullName, "skills", $nome)

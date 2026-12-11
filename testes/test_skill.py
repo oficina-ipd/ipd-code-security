@@ -318,6 +318,8 @@ class TestInstaladorWindows(unittest.TestCase):
         cls.site = tempfile.mkdtemp(prefix="ics-site-")
         shutil.copy(os.path.join(RAIZ_REPO, "instalar.ps1"), cls.site)
         empacotar_zip(os.path.join(cls.site, "pacote.zip"))
+        with open(os.path.join(cls.site, "quebrado.zip"), "wb") as f:
+            f.write(b"PK\x03\x04 isto era para ser um zip")
         pasta = cls.site
 
         class Servidor(http.server.SimpleHTTPRequestHandler):
@@ -407,6 +409,12 @@ class TestInstaladorWindows(unittest.TestCase):
                 self.assertIn("sessao-viva", saida)
                 self.assertIn("nao-existe.zip", saida)
                 self.assertFalse(os.path.exists(os.path.join(casa2, ".claude")))
+                # Pacote corrompido: diz o motivo e também não fecha a janela.
+                casa3 = os.path.join(self.tmp, shell, "casa3")
+                rc, saida = self.rodar(shell, casa3, "-Command", comando, ICS_ORIGEM=self.url + "/quebrado.zip")
+                self.assertIn("sessao-viva", saida)
+                self.assertIn("veio quebrado (", saida)
+                self.assertFalse(os.path.exists(os.path.join(casa3, ".claude")))
 
     def test_recusa_versao_estranha(self):
         for shell in SHELLS_POWERSHELL:
